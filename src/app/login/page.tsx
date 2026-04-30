@@ -65,7 +65,7 @@ export default function LoginPage() {
                 autoComplete="username"
                 value={form.usuario}
                 onChange={(e) => setForm({ ...form, usuario: e.target.value })}
-                placeholder="recepcion / admin"
+                placeholder="Tu usuario"
                 className="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#c9a84c]/40 focus:border-[#c9a84c] transition-all"
               />
             </div>
@@ -98,23 +98,6 @@ export default function LoginPage() {
               {loading ? 'Verificando...' : 'Ingresar'}
             </button>
           </form>
-
-          {/* Credenciales de prueba */}
-          <div className="mt-6 pt-5 border-t border-gray-100">
-            <p className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider mb-2">Credenciales</p>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div className="bg-[#f8f7f4] rounded-xl p-3">
-                <p className="font-semibold text-[#0d1f2d]">Recepción</p>
-                <p className="text-gray-400 mt-0.5">recepcion</p>
-                <p className="text-gray-400">recepcion123</p>
-              </div>
-              <div className="bg-[#f8f7f4] rounded-xl p-3">
-                <p className="font-semibold text-[#0d1f2d]">Admin</p>
-                <p className="text-gray-400 mt-0.5">admin</p>
-                <p className="text-gray-400">admin123</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
