@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f7f4;
+  --foreground: #1a1a2e;
 }
 
 @theme inline {
@@ -12,15 +12,115 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Geist', Arial, Helvetica, sans-serif;
+}
+
+/* Inputs y selects siempre con texto oscuro */
+input, select, textarea {
+  color: #1a1a2e !important;
+  background-color: #ffffff !important;
+}
+
+input::placeholder {
+  color: #9ca3af !important;
+}
+
+/* ── react-day-picker Hotel Theme ── */
+.rdp-hotel .rdp-root {
+  --rdp-accent-color: #c9a84c;
+  --rdp-accent-background-color: rgba(201, 168, 76, 0.12);
+  --rdp-range_start-date-background-color: #0d1f2d;
+  --rdp-range_end-date-background-color: #0d1f2d;
+  --rdp-range_start-color: #ffffff;
+  --rdp-range_end-color: #ffffff;
+  --rdp-range_middle-background-color: rgba(201, 168, 76, 0.1);
+  --rdp-range_middle-color: #0d1f2d;
+  --rdp-today-color: #c9a84c;
+  --rdp-day_button-border-radius: 10px;
+  --rdp-day-height: 40px;
+  --rdp-day-width: 40px;
+  --rdp-day_button-height: 36px;
+  --rdp-day_button-width: 36px;
+  --rdp-disabled-opacity: 0.3;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 20px 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  font-family: inherit;
+  width: 100%;
+}
+
+.rdp-hotel .rdp-months {
+  max-width: 100%;
+  width: 100%;
+}
+
+.rdp-hotel .rdp-month {
+  width: 100%;
+}
+
+.rdp-hotel .rdp-month_grid {
+  width: 100%;
+}
+
+.rdp-hotel .rdp-month_caption {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0d1f2d;
+}
+
+.rdp-hotel .rdp-weekday {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+
+.rdp-hotel .rdp-chevron {
+  fill: #0d1f2d;
+}
+
+.rdp-hotel .rdp-button_previous,
+.rdp-hotel .rdp-button_next {
+  background: #f3f4f6;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.rdp-hotel .rdp-button_previous:hover,
+.rdp-hotel .rdp-button_next:hover {
+  background: #0d1f2d;
+}
+
+.rdp-hotel .rdp-button_previous:hover .rdp-chevron,
+.rdp-hotel .rdp-button_next:hover .rdp-chevron {
+  fill: #ffffff;
+}
+
+.rdp-hotel .rdp-day {
+  font-size: 13px;
+}
+
+/* Booked/reserved dates — red, different from past (just faded) */
+.rdp-hotel .day-booked {
+  opacity: 1 !important;
+}
+
+.rdp-hotel .day-booked .rdp-day_button {
+  background-color: #fee2e2 !important;
+  color: #dc2626 !important;
+  text-decoration: line-through;
+  border-radius: 10px;
+  cursor: not-allowed;
+  font-weight: 500;
+}
+
+.rdp-hotel .day-booked.rdp-disabled {
+  opacity: 1 !important;
 }
