@@ -99,7 +99,8 @@ function ReservarForm() {
   useEffect(() => {
     fetch('/api/reservas/publica')
       .then((r) => r.json())
-      .then(setHabitaciones)
+      .then((data) => setHabitaciones(Array.isArray(data) ? data : []))
+      .catch(() => setHabitaciones([]))
   }, [])
 
   const habitacionesFiltradas = tipoSeleccionado

@@ -124,9 +124,10 @@ export default function LandingPage() {
   useEffect(() => {
     fetch('/api/reservas/publica')
       .then((r) => r.json())
-      .then((data: any[]) => {
+      .then((data) => {
+        if (!Array.isArray(data)) return
         const mapa: Record<string, number> = {}
-        data.forEach((h) => {
+        data.forEach((h: { tipo: string; precio_por_noche: number }) => {
           if (!mapa[h.tipo]) mapa[h.tipo] = h.precio_por_noche
         })
         setPrecios(mapa)
