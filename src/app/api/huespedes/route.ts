@@ -24,6 +24,12 @@ export async function POST(req: NextRequest) {
     const contacto = asPhone(body.contacto)
     const email = asEmail(body.email, 'email', false)
 
+    // Idempotent: if guest with that document already exists, return it.
+    const existing = await Huesped.findOne({ documento_identidad })
+    if (existing) {
+      return Response.json(existing, { status: 200 })
+    }
+
     const huesped = await Huesped.create({
       nombre,
       documento_identidad,

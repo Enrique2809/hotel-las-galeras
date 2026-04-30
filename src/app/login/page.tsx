@@ -23,7 +23,7 @@ export default function LoginPage() {
     if (res?.error) {
       setError('Usuario o contraseña incorrectos')
     } else {
-      router.push('/')
+      router.push('/settings')
       router.refresh()
     }
     setLoading(false)

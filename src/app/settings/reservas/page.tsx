@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import DateRangePicker from '@/components/DateRangePicker'
 
 interface Reserva {
   _id: string
@@ -40,7 +41,7 @@ export default function ReservasPage() {
   useEffect(() => {
     cargar()
     fetch('/api/huespedes').then((r) => r.json()).then((d) => setHuespedes(safeArr(d))).catch(() => setHuespedes([]))
-    fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
+    fetch('/api/habitaciones').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
   }, [])
 
   const crear = async (e: React.FormEvent) => {
@@ -58,7 +59,7 @@ export default function ReservasPage() {
     } else {
       setForm({ huesped: '', habitacion: '', fecha_ingreso: '', fecha_salida: '' })
       cargar()
-      fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
+      fetch('/api/habitaciones').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
     }
     setLoading(false)
   }
@@ -84,7 +85,7 @@ export default function ReservasPage() {
           </div>
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Habitación</label>
-            <select required value={form.habitacion} onChange={(e) => setForm({ ...form, habitacion: e.target.value })}
+            <select required value={form.habitacion} onChange={(e) => setForm({ ...form, habitacion: e.target.value, fecha_ingreso: '', fecha_salida: '' })}
               className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-[#c9a84c]/40 focus:border-[#c9a84c]">
               <option value="">Seleccionar...</option>
               {habitaciones.map((h) => (
@@ -92,17 +93,45 @@ export default function ReservasPage() {
               ))}
             </select>
           </div>
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Check-in</label>
-            <input type="date" required value={form.fecha_ingreso}
-              onChange={(e) => setForm({ ...form, fecha_ingreso: e.target.value })}
-              className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-[#c9a84c]/40 focus:border-[#c9a84c]" />
-          </div>
-          <div className="flex flex-col gap-1.5">
-            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Check-out</label>
-            <input type="date" required value={form.fecha_salida}
-              onChange={(e) => setForm({ ...form, fecha_salida: e.target.value })}
-              className="border border-gray-200 rounded-xl px-4 py-2.5 text-sm w-full focus:outline-none focus:ring-2 focus:ring-[#c9a84c]/40 focus:border-[#c9a84c]" />
+          <div className="sm:col-span-2 flex flex-col gap-1.5">
+            <label className="text-xs font-medium text-gray-500 uppercase tracking-wide">Fechas de estadía</label>
+            {!form.habitacion ? (
+              <p className="text-sm text-gray-400 bg-[#f8f7f4] rounded-xl px-4 py-3">
+                Selecciona una habitación primero para ver las fechas disponibles.
+              </p>
+            ) : (
+              <>
+                <p className="text-xs text-gray-400 mb-1">
+                  <span className="inline-flex items-center gap-1">
+                    <span className="w-3 h-3 rounded-sm bg-red-100 border border-red-200 inline-block" />
+                    <span>Fechas ocupadas</span>
+                  </span>
+                </p>
+                <DateRangePicker
+                  habitacionId={form.habitacion}
+                  value={{ from: form.fecha_ingreso, to: form.fecha_salida }}
+                  onChange={({ from, to }) => setForm({ ...form, fecha_ingreso: from, fecha_salida: to })}
+                />
+                {form.fecha_ingreso && (
+                  <div className="mt-3 flex gap-3 text-sm">
+                    <div className="flex-1 bg-[#f8f7f4] rounded-xl px-3 py-2">
+                      <p className="text-[10px] text-gray-400 uppercase tracking-wide font-semibold">Check-in</p>
+                      <p className="font-semibold text-[#1a1a2e] text-sm">
+                        {new Date(form.fecha_ingreso + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </p>
+                    </div>
+                    {form.fecha_salida && (
+                      <div className="flex-1 bg-[#f8f7f4] rounded-xl px-3 py-2">
+                        <p className="text-[10px] text-gray-400 uppercase tracking-wide font-semibold">Check-out</p>
+                        <p className="font-semibold text-[#1a1a2e] text-sm">
+                          {new Date(form.fecha_salida + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
           </div>
           <div className="sm:col-span-2">
             <button type="submit" disabled={loading}
