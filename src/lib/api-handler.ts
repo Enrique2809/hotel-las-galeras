@@ -1,10 +1,10 @@
 import { NextResponse } from 'next/server'
 import { ValidationError } from './validate'
 
-export async function handle<T>(fn: () => Promise<T>): Promise<NextResponse> {
+export async function handle<T>(fn: () => Promise<T>): Promise<Response> {
   try {
     const result = await fn()
-    if (result instanceof NextResponse) return result
+    if (result instanceof Response) return result
     return NextResponse.json(result)
   } catch (err: unknown) {
     if (err instanceof ValidationError) {

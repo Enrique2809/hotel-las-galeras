@@ -137,12 +137,13 @@ function ReservarForm() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
     })
-    const data = await res.json()
-    if (!res.ok) {
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || !data.confirmacion) {
       setError(data.error || 'Error al procesar la reserva')
     } else {
+      const c = data.confirmacion
       router.push(
-        `/reservar/confirmacion?id=${data.reserva_id}&nombre=${encodeURIComponent(data.confirmacion.nombre)}&hab=${encodeURIComponent(data.confirmacion.habitacion)}&ingreso=${encodeURIComponent(data.confirmacion.fecha_ingreso)}&salida=${encodeURIComponent(data.confirmacion.fecha_salida)}&noches=${data.confirmacion.noches}&total=${data.confirmacion.total}`
+        `/reservar/confirmacion?id=${data.reserva_id}&nombre=${encodeURIComponent(c.nombre)}&hab=${encodeURIComponent(c.habitacion)}&ingreso=${encodeURIComponent(c.fecha_ingreso)}&salida=${encodeURIComponent(c.fecha_salida)}&noches=${c.noches}&total=${c.total}`
       )
     }
     setLoading(false)
