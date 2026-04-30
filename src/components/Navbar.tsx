@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
 import { useState } from 'react'
@@ -38,18 +39,15 @@ export default function Navbar() {
         <div className="flex items-center h-16">
 
           {/* Logo */}
-          <div className="flex items-center gap-3 mr-6 md:mr-8 shrink-0">
-            <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-linear-to-br from-[#c9a84c] to-[#a8873a] flex items-center justify-center shadow-md">
-              <span className="text-[#0d1f2d] text-sm md:text-base">🌴</span>
+          <Link href="/settings" className="flex items-center gap-3 mr-6 md:mr-8 shrink-0">
+            <div className="bg-white rounded-lg px-2 py-1">
+              <Image src="/images/logo.jpeg" alt="Da Grand Aparta Hotel Las Galeras" width={100} height={40}
+                className="h-9 md:h-10 w-auto" />
             </div>
-            <div className="hidden sm:block">
-              <p className="text-white font-bold text-sm leading-none tracking-wide">DA GRAND</p>
-              <p className="text-[#c9a84c] text-[10px] uppercase tracking-widest leading-tight">Panel de Gestión</p>
-            </div>
-            <div className="sm:hidden">
-              <p className="text-white font-bold text-sm leading-none">DA GRAND</p>
-            </div>
-          </div>
+            <p className="text-[#c9a84c] text-[10px] uppercase tracking-widest leading-tight hidden md:block">
+              Panel de Gestión
+            </p>
+          </Link>
 
           {/* Links escritorio */}
           <div className="hidden md:flex items-center gap-1 flex-1">

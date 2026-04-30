@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { signIn } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -42,11 +43,10 @@ export default function LoginPage() {
       <div className="relative w-full max-w-sm mx-4">
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="w-16 h-16 rounded-full bg-linear-to-br from-[#c9a84c] to-[#a8873a] flex items-center justify-center mx-auto mb-4 shadow-xl">
-            <span className="text-3xl">🌴</span>
+          <div className="bg-white rounded-2xl px-6 py-4 inline-block shadow-xl mb-2">
+            <Image src="/images/logo.jpeg" alt="Da Grand Aparta Hotel Las Galeras" width={200} height={120}
+              className="h-24 w-auto" priority />
           </div>
-          <h1 className="text-white font-bold text-2xl tracking-wide">DA GRAND</h1>
-          <p className="text-[#c9a84c] text-xs uppercase tracking-widest mt-1">Aparta Hotel · Las Galeras</p>
         </div>
 
         {/* Card */}

@@ -155,14 +155,9 @@ function ReservarForm() {
       {/* Header */}
       <header className="bg-[#0d1f2d] border-b border-[#c9a84c]/20">
         <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-linear-to-br from-[#c9a84c] to-[#a8873a] flex items-center justify-center shrink-0">
-              <span>🌴</span>
-            </div>
-            <div>
-              <p className="text-white font-bold text-sm leading-none">DA GRAND</p>
-              <p className="text-[#c9a84c] text-[10px] uppercase tracking-widest">Aparta Hotel · Las Galeras</p>
-            </div>
+          <Link href="/" className="flex items-center bg-white rounded-xl px-3 py-1.5">
+            <Image src="/images/logo.jpeg" alt="Da Grand Aparta Hotel Las Galeras" width={120} height={48}
+              className="h-10 w-auto" />
           </Link>
           <Link href="/" className="text-gray-400 hover:text-white text-sm transition-colors">← Volver</Link>
         </div>

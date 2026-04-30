@@ -9,7 +9,6 @@ const amenidades = [
   { icon: '🍹', titulo: 'Sport Bar', desc: 'Bar lounge con mesa de billar, abierto de 10am a 10pm' },
   { icon: '🌴', titulo: 'A 5 min de la playa', desc: 'Ubicados en el centro de Las Galeras, cerca de todo' },
   { icon: '🎵', titulo: 'Cigarro Café', desc: 'Discoteca y club nocturno para el entretenimiento' },
-  { icon: '🚌', titulo: 'Shuttle', desc: 'Servicio de traslado al centro y las playas de Las Galeras' },
 ]
 
 const galeriaExterior = [
@@ -141,18 +140,16 @@ export default function LandingPage() {
       {/* ── HEADER ── */}
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-100 shadow-sm">
         <div className="max-w-6xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#c9a84c] to-[#a8873a] flex items-center justify-center shadow shrink-0">
-              <span className="text-lg">🌴</span>
-            </div>
-            <div>
-              <p className="text-[#0d1f2d] font-bold text-sm leading-none tracking-wide">DA GRAND</p>
-              <p className="text-[#c9a84c] text-[10px] uppercase tracking-widest leading-tight">Aparta Hotel · Las Galeras</p>
-            </div>
-          </div>
+          <Link href="/" className="flex items-center">
+            <Image src="/images/logo.jpeg" alt="Da Grand Aparta Hotel Las Galeras" width={140} height={56}
+              className="h-12 md:h-14 w-auto" priority />
+          </Link>
           <div className="flex items-center gap-3">
             <a href="#habitaciones" className="text-sm text-gray-500 hover:text-[#0d1f2d] transition-colors hidden sm:block">
               Habitaciones
+            </a>
+            <a href="#instalaciones" className="text-sm text-gray-500 hover:text-[#0d1f2d] transition-colors hidden sm:block">
+              Instalaciones
             </a>
             <a href="#galeria" className="text-sm text-gray-500 hover:text-[#0d1f2d] transition-colors hidden sm:block">
               Galería
@@ -249,11 +246,18 @@ export default function LandingPage() {
 
           {/* Mosaic grid */}
           <div ref={galRef} className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
-            {galeriaExterior.map((img, i) => (
+            {galeriaExterior.map((img, i) => {
+              const isHero = i === 0
+              const isLast = i === galeriaExterior.length - 1
+              return (
               <div
                 key={img.src}
                 className={`relative overflow-hidden rounded-2xl group ${
-                  i === 0 ? 'col-span-2 md:col-span-2 row-span-2 h-72 md:h-full min-h-64' : 'h-44 md:h-52'
+                  isHero
+                    ? 'col-span-2 md:col-span-2 row-span-2 h-72 md:h-full min-h-64'
+                    : isLast
+                    ? 'col-span-2 md:col-span-1 h-56 md:h-52'
+                    : 'h-44 md:h-52'
                 }`}
               >
                 <Image
@@ -265,13 +269,14 @@ export default function LandingPage() {
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300" />
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
 
       {/* ── AMENIDADES ── */}
-      <section className="py-16 md:py-20 bg-[#0d1f2d]">
+      <section id="instalaciones" className="scroll-mt-20 py-16 md:py-20 bg-[#0d1f2d]">
         <div className="max-w-6xl mx-auto px-4 md:px-6">
           <div className="text-center mb-10">
             <p className="text-[#c9a84c] text-xs uppercase tracking-widest font-semibold mb-2">Instalaciones</p>
@@ -320,8 +325,9 @@ export default function LandingPage() {
       <footer className="bg-[#0d1f2d] border-t border-white/10 py-8">
         <div className="max-w-6xl mx-auto px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#c9a84c] to-[#a8873a] flex items-center justify-center">
-              <span>🌴</span>
+            <div className="bg-white rounded-xl p-2">
+              <Image src="/images/logo.jpeg" alt="Da Grand Aparta Hotel Las Galeras" width={120} height={48}
+                className="h-10 w-auto" />
             </div>
             <div>
               <p className="text-white font-bold text-sm">Da Grand Aparta Hotel</p>
