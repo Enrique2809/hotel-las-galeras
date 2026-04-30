@@ -27,7 +27,10 @@ export default function HabitacionesPage() {
     const params = new URLSearchParams()
     if (filtroTipo) params.set('tipo', filtroTipo)
     if (filtroDisp !== '') params.set('disponible', filtroDisp)
-    fetch(`/api/habitaciones?${params}`).then((r) => r.json()).then(setHabitaciones)
+    fetch(`/api/habitaciones?${params}`)
+      .then((r) => r.json())
+      .then((d) => setHabitaciones(Array.isArray(d) ? d : []))
+      .catch(() => setHabitaciones([]))
   }
 
   useEffect(cargar, [filtroTipo, filtroDisp])

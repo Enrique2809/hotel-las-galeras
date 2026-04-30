@@ -14,7 +14,30 @@ export default function Dashboard() {
   const [reporte, setReporte] = useState<Reporte | null>(null)
 
   useEffect(() => {
-    fetch('/api/reportes').then((r) => r.json()).then(setReporte)
+    fetch('/api/reportes')
+      .then((r) => r.json())
+      .then((data) => {
+        if (data && typeof data === 'object' && Array.isArray(data.reservasActivas)) {
+          setReporte(data)
+        } else {
+          setReporte({
+            totalHabitaciones: 0,
+            habitacionesOcupadas: 0,
+            habitacionesLibres: 0,
+            totalGanancias: 0,
+            reservasActivas: [],
+          })
+        }
+      })
+      .catch(() =>
+        setReporte({
+          totalHabitaciones: 0,
+          habitacionesOcupadas: 0,
+          habitacionesLibres: 0,
+          totalGanancias: 0,
+          reservasActivas: [],
+        })
+      )
   }, [])
 
   if (!reporte) return (

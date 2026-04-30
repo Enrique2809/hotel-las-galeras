@@ -18,7 +18,11 @@ export default function HuespedesPage() {
   const [form, setForm] = useState({ nombre: '', documento_identidad: '', contacto: '', email: '' })
   const [loading, setLoading] = useState(false)
 
-  const cargar = () => fetch('/api/huespedes').then((r) => r.json()).then(setHuespedes)
+  const cargar = () =>
+    fetch('/api/huespedes')
+      .then((r) => r.json())
+      .then((d) => setHuespedes(Array.isArray(d) ? d : []))
+      .catch(() => setHuespedes([]))
   useEffect(() => { cargar() }, [])
 
   const crear = async (e: React.FormEvent) => {

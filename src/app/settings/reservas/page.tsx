@@ -33,12 +33,14 @@ export default function ReservasPage() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const cargar = () => fetch('/api/reservas').then((r) => r.json()).then(setReservas)
+  const safeArr = (data: unknown) => (Array.isArray(data) ? data : [])
+  const cargar = () =>
+    fetch('/api/reservas').then((r) => r.json()).then((d) => setReservas(safeArr(d))).catch(() => setReservas([]))
 
   useEffect(() => {
     cargar()
-    fetch('/api/huespedes').then((r) => r.json()).then(setHuespedes)
-    fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then(setHabitaciones)
+    fetch('/api/huespedes').then((r) => r.json()).then((d) => setHuespedes(safeArr(d))).catch(() => setHuespedes([]))
+    fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
   }, [])
 
   const crear = async (e: React.FormEvent) => {
@@ -56,7 +58,7 @@ export default function ReservasPage() {
     } else {
       setForm({ huesped: '', habitacion: '', fecha_ingreso: '', fecha_salida: '' })
       cargar()
-      fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then(setHabitaciones)
+      fetch('/api/habitaciones?disponible=true').then((r) => r.json()).then((d) => setHabitaciones(safeArr(d))).catch(() => setHabitaciones([]))
     }
     setLoading(false)
   }
